@@ -48,8 +48,9 @@ func main() {
 		}
 
 		var suites TestSuites
-		if err := xml.Unmarshal(data, &suites); err != nil {
+		if err := xml.Unmarshal(data, &suites); err != nil || len(suites.Suites) == 0 {
 			// Some junit files don't have <testsuites> at the root, they start with <testsuite>
+			// xml.Unmarshal doesn't error when finding an unexpected root, it just leaves fields empty.
 			var suite TestSuite
 			if err2 := xml.Unmarshal(data, &suite); err2 != nil {
 				fmt.Fprintf(os.Stderr, "Error parsing XML in %s: %v\n", file, err)
